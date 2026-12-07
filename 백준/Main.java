@@ -1,33 +1,56 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.StringTokenizer;
+import java.util.Arrays;
 
 public class Main {
 
-    private static final long[] BASES = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
+    private static final int MAX = 1_000_000;
+    private static final boolean[] isPrime = new boolean[MAX + 1];
 
     public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int N = Integer.parseInt(br.readLine());
+        BufferedReader br = new BufferedReader(
+                new InputStreamReader(System.in)
+        );
+        StringBuilder sb = new StringBuilder();
 
-        Set<String> set = new HashSet<>();
-        set.add("ChongChong");
+        sieve();
 
-        for (int i = 0; i < N; i++) {
-            StringTokenizer st = new StringTokenizer(br.readLine());
+        int T = Integer.parseInt(br.readLine());
 
-            String A = st.nextToken();
-            String B = st.nextToken();
+        while (T-- > 0) {
+            int N = Integer.parseInt(br.readLine());
+            int count = 0;
 
-            if (set.contains(A) || set.contains(B)) {
-                set.add(A);
-                set.add(B);
+            for (int i = 2; i <= N / 2; i++) {
+                if (isPrime[i] && isPrime[N - i]) {
+                    count++;
+                }
             }
+
+            sb.append(count).append("\n");
         }
 
-        System.out.println(set.size());
+        System.out.print(sb);
     }
+
+    // 에라토스테네스의 체
+    // 또 문송합니다 슈벌 이건 심지어 배웠었던건데
+    private static void sieve() {
+        Arrays.fill(isPrime, true);
+
+        isPrime[0] = false;
+        isPrime[1] = false;
+
+        for (int i = 2; i * i <= MAX; i++) {
+            if (!isPrime[i]) {
+                continue;
+            }
+
+            for (int j = i * i; j <= MAX; j += i) {
+                isPrime[j] = false;
+            }
+        }
+    }
+
 }
